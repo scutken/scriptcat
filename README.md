@@ -6,7 +6,7 @@
 
 | 脚本 | 当前版本 | 作用范围 | 脚本站 | 直接安装（GitHub Raw） |
 | --- | --- | --- | --- | --- |
-| [纷享合社主题](docs/fs-heshe-theme.md) | `1.1.4` | `/XV/UI/Home*` | 待补充 | [fs-heshe-theme.user.js](https://raw.githubusercontent.com/scutken/scriptcat/main/fs-heshe-theme.user.js) |
+| [纷享合社主题](docs/fs-heshe-theme.md) | `1.1.4` | `/XV/UI/Home*` | [ScriptCat #9858](https://scriptcat.org/zh-CN/script-show-page/9858) | [fs-heshe-theme.user.js](https://raw.githubusercontent.com/scutken/scriptcat/main/fs-heshe-theme.user.js) |
 | [纷享开发者助手](docs/fs-dev.md) | `1.2.1` | `/XV/UI/Home*` | [ScriptCat #7138](https://scriptcat.org/zh-CN/script-show-page/7138) | [fs-dev.user.js](https://raw.githubusercontent.com/scutken/scriptcat/main/fs-dev.user.js) |
 | [纷享iPaaS助手](docs/fs-ipaas.md) | `1.0.2` | `/XV/UI/manage*` | [ScriptCat #7137](https://scriptcat.org/zh-CN/script-show-page/7137) | [fs-ipaas.user.js](https://raw.githubusercontent.com/scutken/scriptcat/main/fs-ipaas.user.js) |
 
