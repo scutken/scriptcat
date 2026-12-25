@@ -1,21 +1,22 @@
 /**
- * 零依赖打包脚本：将 src/fs-dev/*.js 打包为单文件 fs-dev.user.js
+ * 使用 esbuild 将 src/fs-dev/entry.js（含 Tiptap/ProseMirror 富文本内核）打包为单文件 fs-dev.user.js
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import esbuild from 'esbuild';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
-const SRC_DIR = path.join(ROOT, 'src', 'fs-dev');
+const ENTRY_FILE = path.join(ROOT, 'src', 'fs-dev', 'entry.js');
 const OUT_FILE = path.join(ROOT, 'fs-dev.user.js');
 
 const HEADER = `// ==UserScript==
 // @name         纷享开发者助手
 // @namespace    https://docs.scriptcat.org/
-// @version      1.2.2
-// @description  纷享工作台与企信效率套件（非官方）：企信富文本发送、群聊自动 @Bot、会话收藏胶囊、CRM 列表数据 ID 复制，每项可独立开关
+// @version      1.3.0
+// @description  纷享工作台与企信效率套件（非官方）：企信富文本发送（Tiptap/ProseMirror）、群聊自动 @Bot、会话收藏胶囊、CRM 列表数据 ID 复制，每项可独立开关
 // @author       Kayu Tse
 // @license      MIT
 // @homepageURL  https://github.com/scutken/scriptcat
@@ -39,58 +40,18 @@ const HEADER = `// ==UserScript==
 // ==/UserScript==
 `;
 
-const MODULES = [
-  'settings',
-  'qx-rich-parser',
-  'qx-rich-ui',
-  'qx-at-bot',
-  'qx-pinned',
-  'qx-input-height',
-  'crm-list-id',
-  'entry',
-];
-
-function indent(code, spaces = 4) {
-  const pad = ' '.repeat(spaces);
-  return code
-    .replace(/\r\n?/g, '\n')
-    .replace(/^\n+|\n+$/g, '')
-    .split('\n')
-    .map((line) => (line.length > 0 ? pad + line : ''))
-    .join('\n');
-}
-
-const moduleEntries = MODULES.map((name) => {
-  const filePath = path.join(SRC_DIR, `${name}.js`);
-  const source = fs.readFileSync(filePath, 'utf8');
-  return `  '${name}': function (module, exports, require) {\n${indent(source, 4)}\n  }`;
+await esbuild.build({
+  entryPoints: [ENTRY_FILE],
+  bundle: true,
+  format: 'iife',
+  target: 'chrome110',
+  minify: false,
+  charset: 'utf8',
+  outfile: OUT_FILE,
+  banner: { js: HEADER },
 });
 
-const bundle = `${HEADER}
-(function () {
-  'use strict';
-
-  const __cache = Object.create(null);
-  const __mods = {
-${moduleEntries.join(',\n\n')}
-  };
-
-  function __require(id) {
-    const key = String(id || '').replace(/^\\.\\//, '').replace(/\\.js$/, '');
-    if (__cache[key]) return __cache[key].exports;
-    if (!Object.prototype.hasOwnProperty.call(__mods, key)) {
-      throw new Error('[fs-dev] Unknown module: ' + id);
-    }
-    const mod = { exports: {} };
-    __cache[key] = mod;
-    __mods[key](mod, mod.exports, __require);
-    return mod.exports;
-  }
-
-  __require('entry');
-})();
-`;
-
-fs.writeFileSync(OUT_FILE, bundle, 'utf8');
-const lines = bundle.split('\n').length;
-console.log(`Built ${OUT_FILE} (${lines} lines, ${Buffer.byteLength(bundle, 'utf8')} bytes)`);
+const content = fs.readFileSync(OUT_FILE, 'utf8');
+const lines = content.split('\n').length;
+const bytes = fs.statSync(OUT_FILE).size;
+console.log(`Built ${OUT_FILE} (${lines} lines, ${bytes} bytes / ${(bytes / 1024).toFixed(1)} KB)`);

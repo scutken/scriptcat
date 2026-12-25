@@ -9,7 +9,7 @@ const MIGRATIONS_STORAGE_KEY = 'fs_dev_migrations_v1';
 const DEFAULTS = Object.freeze({
   richTextEnabled: true,
   richTextWysiwyg: true,
-  richTextPasteConvert: false,
+  richTextPasteConvert: true,
   richTextBadge: true,
   autoAtBotEnabled: false,            // EXPLICITLY LOCKED OFF
   autoAtBotOnEnter: true,
@@ -146,9 +146,9 @@ function createSettingsStore(opts) {
     if (typeof GM_getValue === 'function') {
       current = normalizeSettings(GM_getValue(SETTINGS_STORAGE_KEY, null));
       const migrations = GM_getValue(MIGRATIONS_STORAGE_KEY, null);
-      if (!migrations || !migrations.pasteConvertDefaultOffV107) {
-        if (current.richTextPasteConvert === true) {
-          current = normalizeSettings(Object.assign({}, current, { richTextPasteConvert: false }));
+      if (!migrations || !migrations.tiptapPasteConvertOnV130) {
+        if (current.richTextPasteConvert === false) {
+          current = normalizeSettings(Object.assign({}, current, { richTextPasteConvert: true }));
           if (typeof GM_setValue === 'function') {
             GM_setValue(SETTINGS_STORAGE_KEY, current);
           }
@@ -157,7 +157,7 @@ function createSettingsStore(opts) {
           GM_setValue(
             MIGRATIONS_STORAGE_KEY,
             Object.assign({}, migrations && typeof migrations === 'object' ? migrations : {}, {
-              pasteConvertDefaultOffV107: true,
+              tiptapPasteConvertOnV130: true,
             })
           );
         }
@@ -688,7 +688,7 @@ function createSettingsPanel(opts) {
                   <span class="switch"><input type="checkbox" data-key="richTextWysiwyg"><span class="slider"></span></span>
                 </label>
                 <label class="row">
-                  <span class="row-label">粘贴自动转 Markdown<span class="row-hint">默认关闭（普通纯文本粘贴）；开启后粘贴 Markdown 或富文本自动转预览</span></span>
+                  <span class="row-label">粘贴自动转 Markdown<span class="row-hint">默认开启，粘贴 Markdown 或结构化富文本自动转为预览（关闭后按纯文本粘贴）</span></span>
                   <span class="switch"><input type="checkbox" data-key="richTextPasteConvert"><span class="slider"></span></span>
                 </label>
                 <label class="row">

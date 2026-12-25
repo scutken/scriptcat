@@ -12,8 +12,7 @@ const {
   createToastManager,
   createSettingsPanel,
 } = require('./settings');
-const richParser = require('./qx-rich-parser');
-const richUiLib = require('./qx-rich-ui');
+const richUiLib = require('./qx-rich-composer.mjs');
 const { createSendCoordinator, createAtBotModule } = require('./qx-at-bot');
 const { createPinnedModule } = require('./qx-pinned');
 const { createInputHeightModule } = require('./qx-input-height');
@@ -76,7 +75,6 @@ function bootstrap() {
   atBot.setCoordinator(sendCoordinator);
 
   richUi = richUiLib.createController(win, doc, {
-    parser: richParser,
     getSettings: () => store.get(),
     sendCoordinator,
   });
