@@ -1,0 +1,24 @@
+{
+  "name": "scutken-scriptcat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "纷享销客 ScriptCat 用户脚本套件：合社主题、开发者助手、iPaaS 助手",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/scutken/scriptcat.git"
+  },
+  "scripts": {
+    "build": "node scripts/build-heshe-theme.mjs && node scripts/build-dev.mjs && node scripts/build-ipaas.mjs",
+    "build:theme": "node scripts/build-heshe-theme.mjs",
+    "build:dev": "node scripts/build-dev.mjs",
+    "build:ipaas": "node scripts/build-ipaas.mjs"
+  },
+  "devDependencies": {
+    "@heshe/theme": "github:scutken/he-theme#v0.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,1162 @@
+/* ============================================================================
+ * 纷享合社主题 — 待办 / CRM / 工作台样式表
+ * 所有规则严格限定在 html[data-fs-heshe="on"] 作用域下；
+ * 关闭总开关后移除该属性与行内变量即可完全恢复原生外观。
+ * 严禁覆盖图标字体（i / [class*="icon"] / .iconfont / [class*="ico-"]）。
+ * ============================================================================ */
+
+/* ============================================================================
+ * 1. 纷享全局品牌色 / 中性色变量强绑定
+ * 纷享在页面启动后（晚于 document-start）会向 <html> 行内写入橙色默认变量，
+ * 这里通过作者样式表 !important 抢回控制权。
+ * ============================================================================ */
+html[data-fs-heshe="on"] {
+  --color-primary00: var(--fs-he-primary00) !important;
+  --color-primary01: var(--fs-he-primary01) !important;
+  --color-primary02: var(--fs-he-primary02) !important;
+  --color-primary03: var(--fs-he-primary03) !important;
+  --color-primary04: var(--fs-he-primary04) !important;
+  --color-primary05: var(--fs-he-primary05) !important;
+  --color-primary06: var(--fs-he-primary06) !important;
+  --color-primary07: var(--fs-he-primary07) !important;
+  --color-primary08: var(--fs-he-primary08) !important;
+  --color-primary09: var(--fs-he-primary09) !important;
+  --color-primary10: var(--fs-he-primary10) !important;
+
+  --color-primary00-rgb: var(--fs-he-primary00-rgb) !important;
+  --color-primary01-rgb: var(--fs-he-primary01-rgb) !important;
+  --color-primary02-rgb: var(--fs-he-primary02-rgb) !important;
+  --color-primary03-rgb: var(--fs-he-primary03-rgb) !important;
+  --color-primary04-rgb: var(--fs-he-primary04-rgb) !important;
+  --color-primary05-rgb: var(--fs-he-primary05-rgb) !important;
+  --color-primary06-rgb: var(--fs-he-primary06-rgb) !important;
+  --color-primary07-rgb: var(--fs-he-primary07-rgb) !important;
+  --color-primary08-rgb: var(--fs-he-primary08-rgb) !important;
+  --color-primary09-rgb: var(--fs-he-primary09-rgb) !important;
+  --color-primary10-rgb: var(--fs-he-primary10-rgb) !important;
+
+  --fds-g-color-brand-0: var(--fs-he-fds-brand-0) !important;
+  --fds-g-color-brand-1: var(--fs-he-fds-brand-1) !important;
+  --fds-g-color-brand-2: var(--fs-he-fds-brand-2) !important;
+  --fds-g-color-brand-3: var(--fs-he-fds-brand-3) !important;
+  --fds-g-color-brand-4: var(--fs-he-fds-brand-4) !important;
+  --fds-g-color-brand-5: var(--fs-he-fds-brand-5) !important;
+  --fds-g-color-brand-6: var(--fs-he-fds-brand-6) !important;
+  --fds-g-color-brand-7: var(--fs-he-fds-brand-7) !important;
+  --fds-g-color-brand-8: var(--fs-he-fds-brand-8) !important;
+  --fds-g-color-brand-9: var(--fs-he-fds-brand-9) !important;
+  --fds-g-color-brand-10: var(--fs-he-fds-brand-10) !important;
+  --fds-g-color-brand-11: var(--fs-he-fds-brand-11) !important;
+  --fds-g-color-brand-6-rgb: var(--fs-he-fds-brand-6-rgb) !important;
+
+  --color-neutrals01: var(--fs-he-neutrals01) !important;
+  --color-neutrals02: var(--fs-he-neutrals02) !important;
+  --color-neutrals03: var(--fs-he-neutrals03) !important;
+  --color-neutrals04: var(--fs-he-neutrals04) !important;
+  --color-neutrals05: var(--fs-he-neutrals05) !important;
+  --color-neutrals06: var(--fs-he-neutrals06) !important;
+  --color-neutrals07: var(--fs-he-neutrals07) !important;
+  --color-neutrals08: var(--fs-he-neutrals08) !important;
+  --color-neutrals09: var(--fs-he-neutrals09) !important;
+  --color-neutrals10: var(--fs-he-neutrals10) !important;
+  --color-neutrals11: var(--fs-he-neutrals11) !important;
+  --color-neutrals12: var(--fs-he-neutrals12) !important;
+  --color-neutrals13: var(--fs-he-neutrals13) !important;
+  --color-neutrals14: var(--fs-he-neutrals14) !important;
+  --color-neutrals15: var(--fs-he-neutrals15) !important;
+  --color-neutrals16: var(--fs-he-neutrals16) !important;
+  --color-neutrals17: var(--fs-he-neutrals17) !important;
+  --color-neutrals18: var(--fs-he-neutrals18) !important;
+  --color-neutrals19: var(--fs-he-neutrals19) !important;
+
+  --color-neutrals01-rgb: var(--fs-he-neutrals01-rgb) !important;
+  --color-neutrals02-rgb: var(--fs-he-neutrals02-rgb) !important;
+  --color-neutrals03-rgb: var(--fs-he-neutrals03-rgb) !important;
+  --color-neutrals04-rgb: var(--fs-he-neutrals04-rgb) !important;
+  --color-neutrals05-rgb: var(--fs-he-neutrals05-rgb) !important;
+  --color-neutrals06-rgb: var(--fs-he-neutrals06-rgb) !important;
+  --color-neutrals07-rgb: var(--fs-he-neutrals07-rgb) !important;
+  --color-neutrals08-rgb: var(--fs-he-neutrals08-rgb) !important;
+  --color-neutrals09-rgb: var(--fs-he-neutrals09-rgb) !important;
+  --color-neutrals10-rgb: var(--fs-he-neutrals10-rgb) !important;
+  --color-neutrals11-rgb: var(--fs-he-neutrals11-rgb) !important;
+  --color-neutrals12-rgb: var(--fs-he-neutrals12-rgb) !important;
+  --color-neutrals13-rgb: var(--fs-he-neutrals13-rgb) !important;
+  --color-neutrals14-rgb: var(--fs-he-neutrals14-rgb) !important;
+  --color-neutrals15-rgb: var(--fs-he-neutrals15-rgb) !important;
+  --color-neutrals16-rgb: var(--fs-he-neutrals16-rgb) !important;
+  --color-neutrals17-rgb: var(--fs-he-neutrals17-rgb) !important;
+  --color-neutrals18-rgb: var(--fs-he-neutrals18-rgb) !important;
+  --color-neutrals19-rgb: var(--fs-he-neutrals19-rgb) !important;
+
+  --fx-company-main-bg: var(--fs-he-desk-bg) !important;
+  --fx-company-main-detail-bg: var(--fs-he-desk-bg) !important;
+  --fx-company-main-nav-fore-color: var(--fs-he-text-1) !important;
+  --fx-company-main-menu-selected-bg-color: var(--fs-he-nav-selected-rgb) !important;
+}
+
+/* ============================================================================
+ * 2. 待办界面（全局 #remind* 与 CRM 内 #paasapp/remind/*）
+ * ============================================================================ */
+html[data-fs-heshe="on"] .fx-main-remind,
+html[data-fs-heshe="on"] .remind-base {
+  background-color: var(--fs-he-desk-bg) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu.remind-base__aside {
+  background-color: var(--fs-he-sidebar-bg) !important;
+  border-right: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  box-shadow: var(--fs-he-shadow-card) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="paper"] .remind-menu.remind-base__aside {
+  background-image: var(--fs-he-paper-grain-bg) !important;
+  background-repeat: repeat !important;
+  background-size: 160px 160px !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .remind-menu.remind-base__aside,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .remind-view-content.remind-base__content {
+  backdrop-filter: var(--he-backdrop) !important;
+  -webkit-backdrop-filter: var(--he-backdrop) !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .remind-menu-tree.el-menu,
+html[data-fs-heshe="on"] .remind-menu .el-menu--inline,
+html[data-fs-heshe="on"] .remind-menu .el-submenu,
+html[data-fs-heshe="on"] .remind-menu .el-menu-item {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-right: none !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .remind-menu_title,
+html[data-fs-heshe="on"] .remind-menu .remind-header__back {
+  color: var(--fs-he-text-1) !important;
+  border-bottom: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .remind-header__back__text,
+html[data-fs-heshe="on"] .remind-menu .remind-header__back i::before {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .remind-header__back:hover .remind-header__back__text,
+html[data-fs-heshe="on"] .remind-menu .remind-header__back:hover i::before {
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .fx-icon-set,
+html[data-fs-heshe="on"] .remind-menu .fx-icon-set::before {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .fx-icon-set:hover,
+html[data-fs-heshe="on"] .remind-menu .fx-icon-set:hover::before {
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .el-submenu__title,
+html[data-fs-heshe="on"] .remind-menu .el-menu-item,
+html[data-fs-heshe="on"] .remind-menu a.remind-menu-item {
+  color: var(--fs-he-text-2) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+html[data-fs-heshe="on"] .remind-menu .el-submenu__icon-arrow {
+  color: var(--fs-he-text-3) !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .el-submenu__title:hover,
+html[data-fs-heshe="on"] .remind-menu .el-menu-item:hover,
+html[data-fs-heshe="on"] .remind-menu a.remind-menu-item:hover {
+  background-color: var(--fs-he-hover-bg) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .el-menu-item.is-active,
+html[data-fs-heshe="on"] .remind-menu a.remind-menu-item.active,
+html[data-fs-heshe="on"] .remind-menu .el-menu-item.is-active > a.remind-menu-item {
+  background-color: var(--fs-he-active-bg) !important;
+  color: var(--he-ink) !important;
+  font-weight: 600 !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .el-menu-item.is-active > a.remind-menu-item {
+  background-color: transparent !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="seal"] .remind-menu .el-menu-item.is-active,
+html[data-fs-heshe="on"][data-he-texture="seal"] .remind-menu a.remind-menu-item.active {
+  box-shadow: inset 3px 0 0 var(--he-primary) !important;
+}
+
+html[data-fs-heshe="on"] .remind-menu .badge.undeal {
+  background-color: var(--fs-he-badge-undeal-bg) !important;
+  border: 1px solid var(--fs-he-badge-undeal-border) !important;
+  color: var(--fs-he-badge-undeal-fg) !important;
+  border-radius: 999px !important;
+}
+
+/* 右侧待办主体卡片 */
+html[data-fs-heshe="on"] .remind-view-content.remind-base__content {
+  background-color: var(--fs-he-surface-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  box-shadow: var(--fs-he-shadow-card) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="seal"] .remind-view-content.remind-base__content {
+  border-top: 3px solid var(--he-primary) !important;
+}
+
+html[data-fs-heshe="on"] .remind-base .remind_common_view_wrapper,
+html[data-fs-heshe="on"] .remind-base .remind_common_main_view_wrapper,
+html[data-fs-heshe="on"] .remind-base .workflow-remind-container,
+html[data-fs-heshe="on"] .remind-base .bpm-remind-container,
+html[data-fs-heshe="on"] .remind-base [class*="-remind-container"],
+html[data-fs-heshe="on"] .remind-base .remind-loaded,
+html[data-fs-heshe="on"] .remind-base .remind-content,
+html[data-fs-heshe="on"] .remind-base .remind-list {
+  background-color: transparent !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .remind-base .remind_common_title_wrapper {
+  color: var(--fs-he-text-1) !important;
+  background-color: transparent !important;
+}
+
+html[data-fs-heshe="on"] .remind-base .remind-list-tabs {
+  background-color: transparent !important;
+  border-color: var(--fs-he-border-1) !important;
+}
+
+html[data-fs-heshe="on"] .remind-base .tab-label-count_pending {
+  background-color: var(--fs-he-badge-bg) !important;
+  color: var(--fs-he-badge-fg) !important;
+}
+
+html[data-fs-heshe="on"] .remind-base .el-radio-button__inner {
+  background-color: var(--fs-he-surface-bg) !important;
+  border-color: var(--fs-he-border-2) !important;
+  color: var(--fs-he-text-2) !important;
+  box-shadow: none !important;
+}
+
+html[data-fs-heshe="on"] .remind-base .el-radio-button__inner:hover {
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .remind-base .el-radio-button.is-active .el-radio-button__inner {
+  background-color: var(--fs-he-active-bg) !important;
+  border-color: var(--he-primary) !important;
+  color: var(--he-ink) !important;
+  box-shadow: -1px 0 0 0 var(--he-primary) !important;
+}
+
+/* ============================================================================
+ * 3. CRM 壳层、首页 BI 看板、对象列表与共享 .crm-table
+ * ============================================================================ */
+html[data-fs-heshe="on"] .appframework-area,
+html[data-fs-heshe="on"] .appframework-main-area,
+html[data-fs-heshe="on"] .appframework-main-bottom-area,
+html[data-fs-heshe="on"] .paasapp-index,
+html[data-fs-heshe="on"] .paasapp-list {
+  background-color: var(--fs-he-desk-bg) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+/* CRM 左侧导航 */
+html[data-fs-heshe="on"] .appframework-left-area {
+  background-color: var(--fs-he-sidebar-bg) !important;
+  border-right: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="paper"] .appframework-left-area {
+  background-image: var(--fs-he-paper-grain-bg) !important;
+  background-repeat: repeat !important;
+  background-size: 160px 160px !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .appframework-left-area {
+  backdrop-filter: var(--he-backdrop) !important;
+  -webkit-backdrop-filter: var(--he-backdrop) !important;
+}
+
+html[data-fs-heshe="on"] .appframework-left-area .crm-main-con-new-ui,
+html[data-fs-heshe="on"] .appframework-left-area .crm-aside,
+html[data-fs-heshe="on"] .appframework-left-area .crm-aside .hover-wrap,
+html[data-fs-heshe="on"] .appframework-left-area .crm-aside .tab-con,
+html[data-fs-heshe="on"] .appframework-left-area .crm-aside .tab-item,
+html[data-fs-heshe="on"] .appframework-left-area .crm-aside .list-menu {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html[data-fs-heshe="on"] .crm-aside .crm-aside-sort,
+html[data-fs-heshe="on"] .crm-aside .crm-aside-sort .el-dropdown-selfdefine {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .crm-aside input.search-ipt {
+  background-color: var(--fs-he-input-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-2) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+  color: var(--fs-he-text-1) !important;
+  caret-color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .crm-aside input.search-ipt::placeholder {
+  color: var(--fs-he-text-3) !important;
+}
+
+html[data-fs-heshe="on"] .crm-aside input.search-ipt:focus {
+  border-color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .crm-aside .aside-item-url,
+html[data-fs-heshe="on"] .crm-aside .list-menu li {
+  color: var(--fs-he-text-1) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+}
+
+html[data-fs-heshe="on"] .crm-aside .aside-item-url:hover {
+  background-color: var(--fs-he-hover-bg) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .crm-aside .aside-item-url.cur {
+  background-color: var(--fs-he-active-bg) !important;
+  color: var(--he-ink) !important;
+  font-weight: 600 !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="seal"] .crm-aside .aside-item-url.cur {
+  box-shadow: inset 3px 0 0 var(--he-primary) !important;
+}
+
+html[data-fs-heshe="on"] .crm-aside .total-todo.undo {
+  background-color: var(--fs-he-badge-undeal-bg) !important;
+  border: 1px solid var(--fs-he-badge-undeal-border) !important;
+  color: var(--fs-he-badge-undeal-fg) !important;
+}
+
+/* CRM 首页 & BI 看板 */
+html[data-fs-heshe="on"] .paasapp-index .el-tabs__header {
+  background-color: var(--fs-he-chrome-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
+html[data-fs-heshe="on"] .paasapp-index .crm-bi-globalfilter,
+html[data-fs-heshe="on"] .paasapp-index .bi-card-box,
+html[data-fs-heshe="on"] .paasapp-index .bi-beecraft-common-card {
+  background-color: var(--fs-he-surface-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  box-shadow: var(--fs-he-shadow-card) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .paasapp-index .el-tabs__header,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .paasapp-index .crm-bi-globalfilter,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .paasapp-index .bi-card-box,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .paasapp-index .bi-beecraft-common-card {
+  backdrop-filter: var(--he-backdrop) !important;
+  -webkit-backdrop-filter: var(--he-backdrop) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="seal"] .paasapp-index .bi-card-box,
+html[data-fs-heshe="on"][data-he-texture="seal"] .paasapp-index .bi-beecraft-common-card {
+  border-top: 3px solid var(--he-primary) !important;
+}
+
+html[data-fs-heshe="on"] .paasapp-index .bi-employee-filter-box,
+html[data-fs-heshe="on"] .paasapp-index .bi-date-range-panel {
+  background-color: var(--fs-he-input-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-2) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .paasapp-index .employee-item {
+  background-color: var(--fs-he-hover-bg) !important;
+  color: var(--fs-he-text-1) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+}
+
+html[data-fs-heshe="on"] .paasapp-index .crm-bi-globalfilter .name,
+html[data-fs-heshe="on"] .paasapp-index .crm-bi-globalfilter .employee-name {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] .paasapp-index .crm-bi-globalfilter .employee-item span {
+  background-color: transparent !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .paasapp-index .bi-card-material {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .paasapp-index .bi-card-operator-icons,
+html[data-fs-heshe="on"] .paasapp-index .bi-card-operator-icons span::before {
+  color: var(--fs-he-text-2) !important;
+}
+
+/* 暗色模式下反转 BI <canvas> 图表保证文字和折线清晰可读 */
+html[data-fs-heshe="on"][data-he-mode="dark"] .bi-component-chart canvas,
+html[data-fs-heshe="on"][data-he-mode="dark"] .ui-xkcharts canvas {
+  filter: invert(0.88) hue-rotate(180deg) saturate(1.15) !important;
+}
+
+/* CRM 对象列表外框卡片 */
+html[data-fs-heshe="on"] .paasapp-list .cs-running-component,
+html[data-fs-heshe="on"] .paasapp-list .component-shared-style {
+  background-color: var(--fs-he-surface-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  box-shadow: var(--fs-he-shadow-card) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .paasapp-list .cs-running-component,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .paasapp-list .component-shared-style {
+  backdrop-filter: var(--he-backdrop) !important;
+  -webkit-backdrop-filter: var(--he-backdrop) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="seal"] .paasapp-list .cs-running-component {
+  border-top: 3px solid var(--he-primary) !important;
+}
+
+/* 共享 .crm-table（同时服务待办与 CRM 对象列表） */
+html[data-fs-heshe="on"] .crm-table .dt-caption,
+html[data-fs-heshe="on"] .crm-table .dt-term-batch,
+html[data-fs-heshe="on"] .crm-table .dt-page {
+  background-color: transparent !important;
+  color: var(--fs-he-text-1) !important;
+  border-color: var(--fs-he-border-1) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .dt-caption {
+  border-bottom: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .dt-term-batch {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .dt-page {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .crm-btn.crm-btn-primary,
+html[data-fs-heshe="on"] .crm-table .crm-btn.obtn20 {
+  background-color: var(--he-primary) !important;
+  border-color: var(--he-primary-border, var(--he-primary)) !important;
+  color: var(--fs-he-on-accent) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .crm-btn:not(.crm-btn-primary):not(.obtn20) {
+  background-color: var(--fs-he-surface-bg) !important;
+  border-color: var(--fs-he-border-2) !important;
+  color: var(--fs-he-text-1) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .crm-btn:not(.crm-btn-primary):not(.obtn20):hover {
+  border-color: var(--he-ink) !important;
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .crm-btn.cur {
+  background-color: var(--fs-he-active-bg) !important;
+  border-color: var(--he-primary) !important;
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .crm-w-select,
+html[data-fs-heshe="on"] .crm-table .crm-w-table-search,
+html[data-fs-heshe="on"] .crm-table input.j-select-input,
+html[data-fs-heshe="on"] .crm-table input.dt-ipt {
+  background-color: var(--fs-he-input-bg) !important;
+  border-color: var(--fs-he-border-2) !important;
+  color: var(--fs-he-text-1) !important;
+  caret-color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .crm-w-table-search .s-line {
+  background-color: var(--fs-he-border-2) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .crm-w-table-search .dt-sc-ico::before,
+html[data-fs-heshe="on"] .crm-table .dt-control-btns span::before {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .dt-control-btns span:hover::before {
+  color: var(--he-ink) !important;
+}
+
+/* 表头使用不透明实底，防止瓷釉模式下横向滚动时透字；仅着色底边避免透明边框显形 */
+html[data-fs-heshe="on"] .crm-table .header {
+  background-color: var(--fs-he-chrome-solid) !important;
+  color: var(--fs-he-text-2) !important;
+  border-bottom-color: var(--fs-he-border-2) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table table.j-header-fixed,
+html[data-fs-heshe="on"] .crm-table table.j-header-tb,
+html[data-fs-heshe="on"] .crm-table table th,
+html[data-fs-heshe="on"] .crm-table .header .tb-cell {
+  background-color: var(--fs-he-chrome-solid) !important;
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .header .ico-th.ico-lock {
+  background-color: transparent !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .dt-main,
+html[data-fs-heshe="on"] .crm-table .dt-main table.tb:not(.j-header-tb) {
+  background-color: var(--fs-he-surface-bg) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+/* 左冻结表体使用不透明实底，防止瓷釉模式下横向滚动透出右侧列文字 */
+html[data-fs-heshe="on"] .crm-table .dt-main table:not(.tb):not(.j-header-fixed),
+html[data-fs-heshe="on"] .crm-table .dt-main table:not(.tb):not(.j-header-fixed) tbody td {
+  background-color: var(--fs-he-surface-solid) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table tbody td {
+  border-bottom-color: var(--fs-he-border-1) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table tbody td:not(.td-name),
+html[data-fs-heshe="on"] .crm-table tbody td:not(.td-name) .tb-cell {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table tbody tr:hover td,
+html[data-fs-heshe="on"] .crm-table tbody tr.hover td {
+  background-color: var(--fs-he-hover-bg) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .dt-main table:not(.tb):not(.j-header-fixed) tbody tr:hover td,
+html[data-fs-heshe="on"] .crm-table .dt-main table:not(.tb):not(.j-header-fixed) tbody tr.hover td {
+  background-color: var(--fs-he-hover-solid) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table tbody tr.selected td,
+html[data-fs-heshe="on"] .crm-table tbody tr.cur td {
+  background-color: var(--fs-he-active-bg) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .dt-main table:not(.tb):not(.j-header-fixed) tbody tr.selected td,
+html[data-fs-heshe="on"] .crm-table .dt-main table:not(.tb):not(.j-header-fixed) tbody tr.cur td {
+  background-color: var(--fs-he-active-solid) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table tbody td.td-name .tb-cell,
+html[data-fs-heshe="on"] .crm-table tbody td.td-name .tb-cell .luo-id-text-wrap,
+html[data-fs-heshe="on"] .crm-table tbody a:not(.luo-id-link):not(.j-icon-newtab) {
+  color: var(--fs-he-link) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table tbody td.td-name .tb-cell:hover,
+html[data-fs-heshe="on"] .crm-table tbody td.td-name .tb-cell:hover .luo-id-text-wrap,
+html[data-fs-heshe="on"] .crm-table tbody a:not(.luo-id-link):not(.j-icon-newtab):hover {
+  color: var(--fs-he-link-hover) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table tbody td.td-name .tb-cell:hover .luo-id-text-wrap,
+html[data-fs-heshe="on"] .crm-table tbody td.td-name .tb-cell:not(.luo-id-cell-flex):hover,
+html[data-fs-heshe="on"] .crm-table tbody a:not(.luo-id-link):not(.j-icon-newtab):hover {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+html[data-fs-heshe="on"] .crm-table .j-icon-newtab,
+html[data-fs-heshe="on"] .crm-table .j-icon-newtab::before {
+  color: var(--fs-he-text-3) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .j-icon-newtab:hover,
+html[data-fs-heshe="on"] .crm-table .j-icon-newtab:hover::before {
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .checkbox-item {
+  background-color: var(--fs-he-input-bg) !important;
+  border-color: var(--fs-he-border-strong) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .checkbox-item.checked,
+html[data-fs-heshe="on"] .crm-table .checkbox-item.checkbox-item-checked,
+html[data-fs-heshe="on"] .crm-table .checkbox-item.is-checked {
+  background-color: var(--he-primary) !important;
+  border-color: var(--he-primary) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .crm-table-emp__avatar {
+  background-color: var(--fs-he-hover-bg) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .crm-table-emp__name {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .dt-page .el-icon-arrow-left,
+html[data-fs-heshe="on"] .crm-table .dt-page .el-icon-arrow-right {
+  background-color: var(--fs-he-surface-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-2) !important;
+  color: var(--fs-he-text-2) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+}
+
+html[data-fs-heshe="on"] .crm-table .dt-page .el-icon-arrow-left.disable,
+html[data-fs-heshe="on"] .crm-table .dt-page .el-icon-arrow-right.disable {
+  color: var(--fs-he-text-4) !important;
+  border-color: var(--fs-he-border-1) !important;
+}
+
+/* ============================================================================
+ * 4. CRM 对象详情抽屉
+ * ============================================================================ */
+html[data-fs-heshe="on"] .detail-dialog-v3 .el-dialog,
+html[data-fs-heshe="on"] .faci-detail,
+html[data-fs-heshe="on"] .fx-object-detail {
+  background-color: var(--fs-he-desk-bg) !important;
+  color: var(--fs-he-text-1) !important;
+  box-shadow: var(--fs-he-shadow-pop) !important;
+}
+
+html[data-fs-heshe="on"] .fx-object-detail-headinfo,
+html[data-fs-heshe="on"] .fx-od-headinfo {
+  background-color: var(--fs-he-topbar-bg) !important;
+  border-bottom: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .fx-od-headinfo_dataname {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .fx-od-headinfo_objname {
+  background-color: var(--he-primary) !important;
+  color: var(--fs-he-on-accent) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+}
+
+html[data-fs-heshe="on"] .fx-od-headinfo_line {
+  background-color: var(--fs-he-border-2) !important;
+}
+
+html[data-fs-heshe="on"] .fx-od-topinfo,
+html[data-fs-heshe="on"] .faci-detail .f-cmpt-tabs-v2,
+html[data-fs-heshe="on"] .faci-detail-workflow {
+  background-color: var(--fs-he-surface-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  box-shadow: var(--fs-he-shadow-card) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .fx-object-detail-headinfo,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .fx-od-topinfo,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .faci-detail .f-cmpt-tabs-v2,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] .faci-detail-workflow {
+  backdrop-filter: var(--he-backdrop) !important;
+  -webkit-backdrop-filter: var(--he-backdrop) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="seal"] .fx-od-topinfo,
+html[data-fs-heshe="on"][data-he-texture="seal"] .faci-detail .f-cmpt-tabs-v2,
+html[data-fs-heshe="on"][data-he-texture="seal"] .faci-detail-workflow {
+  border-top: 3px solid var(--he-primary) !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail .f-cmpt-tab_pane_v2,
+html[data-fs-heshe="on"] .faci-detail .fx-od-form-component,
+html[data-fs-heshe="on"] .faci-detail-workflow .xxvui-fl-layout {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail .faci-field-display_label {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail .faci-field-display_value {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail .p-border-bottom {
+  border-bottom-color: var(--fs-he-border-1) !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail .fc_head {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail .fc_down-arrow {
+  background-color: var(--fs-he-hover-bg) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail .faci-field-display_a,
+html[data-fs-heshe="on"] .faci-detail a {
+  color: var(--fs-he-link) !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail .faci-field-display_a:hover,
+html[data-fs-heshe="on"] .faci-detail a:hover {
+  color: var(--fs-he-link-hover) !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail .fc_auto-btn--active {
+  background-color: var(--fs-he-active-bg) !important;
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail-workflow .section-container,
+html[data-fs-heshe="on"] .faci-detail-workflow .section-header {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .faci-detail-workflow .task-content.gray-box {
+  background-color: var(--fs-he-quote-bg) !important;
+  border: 1px solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+  color: var(--fs-he-text-2) !important;
+}
+
+/* ============================================================================
+ * 5. 工作界面（#stream / #w_page_container）
+ * ============================================================================ */
+html[data-fs-heshe="on"] #w_page_container,
+html[data-fs-heshe="on"] .w-g-page-container,
+html[data-fs-heshe="on"] .w-main-content {
+  background-color: transparent !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-nav {
+  background-color: var(--fs-he-sidebar-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  box-shadow: var(--fs-he-shadow-card) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="paper"] #w_page_container .w-g-nav {
+  background-image: var(--fs-he-paper-grain-bg) !important;
+  background-repeat: repeat !important;
+  background-size: 160px 160px !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="porcelain"] #w_page_container .w-g-nav,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] #w_page_container .w-publish.work-card2025,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] #w_page_container .w-g-feedlist.work-card2025,
+html[data-fs-heshe="on"][data-he-texture="porcelain"] #w_page_container .w-g-side .w-g-section {
+  backdrop-filter: var(--he-backdrop) !important;
+  -webkit-backdrop-filter: var(--he-backdrop) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-work-nav .work-nav-inner-title {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-work-nav li {
+  background-color: transparent !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-work-nav li a {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-work-nav li a:hover {
+  background-color: var(--fs-he-hover-bg) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-work-nav li.cur-icon,
+html[data-fs-heshe="on"] #w_page_container .w-g-work-nav li:has(> a.cur) {
+  background-color: var(--fs-he-active-bg) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="seal"] #w_page_container .w-g-work-nav li.cur-icon,
+html[data-fs-heshe="on"][data-he-texture="seal"] #w_page_container .w-g-work-nav li:has(> a.cur) {
+  box-shadow: inset 3px 0 0 var(--he-primary) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-work-nav li a.cur,
+html[data-fs-heshe="on"] #w_page_container .w-g-work-nav li a.cur span::before {
+  color: var(--he-ink) !important;
+  font-weight: 600 !important;
+}
+
+/* 发布框 */
+html[data-fs-heshe="on"] #w_page_container .w-publish.work-card2025 {
+  background-color: var(--fs-he-surface-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  box-shadow: var(--fs-he-shadow-card) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"][data-he-texture="seal"] #w_page_container .w-publish.work-card2025 {
+  border-top: 3px solid var(--he-primary) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .publish-tab-trigger-wrapper {
+  background-color: transparent !important;
+  border-bottom: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .ui-tab-item a {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .ui-tab-item a:hover {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .ui-tab-item-current a {
+  color: var(--he-ink) !important;
+  font-weight: 600 !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .xv-asynccomp-publish-mini {
+  background-color: var(--fs-he-input-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-2) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .xv-asynccomp-publish-mini .input-empty-btn {
+  background-color: var(--he-primary) !important;
+  color: var(--fs-he-on-accent) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+}
+
+/* 动态信息流 */
+html[data-fs-heshe="on"] #w_page_container .w-g-feedlist.work-card2025 {
+  background-color: var(--fs-he-surface-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  box-shadow: var(--fs-he-shadow-card) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-filter-bar {
+  background-color: transparent !important;
+  border-bottom: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-filter-bar .w-tab li {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-filter-bar .w-tab li.state-active {
+  color: var(--he-ink) !important;
+  font-weight: 600 !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-filter-bar .btn-filter {
+  color: var(--fs-he-link) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-g-feedlist .xxvui-fl-layout {
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--fs-he-border-1) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .fl_feed_card_profile_name,
+html[data-fs-heshe="on"] #w_page_container .fl_action_feed_redirect,
+html[data-fs-heshe="on"] #w_page_container .fl_action_unfold_feed,
+html[data-fs-heshe="on"] #w_page_container .fxeditor-render-docfold a {
+  color: var(--fs-he-link) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .fl_feed_card_profile_department,
+html[data-fs-heshe="on"] #w_page_container .fl_feed_card_profile_time,
+html[data-fs-heshe="on"] #w_page_container .fl_feed_card_profile_connect_line,
+html[data-fs-heshe="on"] #w_page_container .fl_feed_card_profile_source,
+html[data-fs-heshe="on"] #w_page_container .fl_feed_card_profile_range {
+  color: var(--fs-he-text-3) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .fl_feed_card_profile .text,
+html[data-fs-heshe="on"] #w_page_container .xxvui-fl-status .text {
+  color: var(--he-seal-text) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .fl_cmpt_simple_content_text,
+html[data-fs-heshe="on"] #w_page_container .fxeditor-render-docfold,
+html[data-fs-heshe="on"] #w_page_container .fxeditor-render-doc,
+html[data-fs-heshe="on"] #w_page_container .fxeditor-render-doc-con,
+html[data-fs-heshe="on"] #w_page_container .fxeditor-render-doc strong:not([style*="color"]),
+html[data-fs-heshe="on"] #w_page_container .fxeditor-render-doc b:not([style*="color"]),
+html[data-fs-heshe="on"] #w_page_container .fxeditor-render-doc h1:not([style*="color"]),
+html[data-fs-heshe="on"] #w_page_container .fxeditor-render-doc h2:not([style*="color"]),
+html[data-fs-heshe="on"] #w_page_container .fxeditor-render-doc h3:not([style*="color"]),
+html[data-fs-heshe="on"] #w_page_container .fxeditor-render-doc h4:not([style*="color"]) {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .fl_cmpt_long_content_label,
+html[data-fs-heshe="on"] #w_page_container .fl_cmpt_long_content_label .text,
+html[data-fs-heshe="on"] #w_page_container .fl_cmpt_short_content_label,
+html[data-fs-heshe="on"] #w_page_container .fl_cmpt_short_content_label .text {
+  color: var(--fs-he-text-2) !important;
+}
+
+/* 暗色模式下信息流正文内嵌深黑/深灰行内文字提亮（保留红色等预警强调色） */
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color:#181c25" i],
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color: #181c25" i],
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color: rgb(24, 28, 37)"],
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color:#000" i],
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color: #000" i],
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color: rgb(0, 0, 0)"],
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color:#333" i],
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color: #333" i],
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color: rgb(51, 51, 51)"] {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color:#666" i],
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color: #666" i],
+html[data-fs-heshe="on"][data-he-mode="dark"] #w_page_container .w-g-feedlist [style*="color: rgb(102, 102, 102)"] {
+  color: var(--fs-he-text-2) !important;
+}
+
+/* 位置卡片与附件条 */
+html[data-fs-heshe="on"] #w_page_container .fl_cmpt_xt_text_element,
+html[data-fs-heshe="on"] #w_page_container .feed-location,
+html[data-fs-heshe="on"] #w_page_container .richdoc_file_item_info {
+  background-color: var(--fs-he-quote-bg) !important;
+  border: 1px solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-ctrl) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .feed-location-fn-equipment {
+  color: var(--fs-he-link) !important;
+}
+
+html[data-fs-heshe="on"][data-he-mode="dark"][data-fs-heshe-media-dim="on"] #w_page_container .feed-location-fn-map,
+html[data-fs-heshe="on"][data-he-mode="dark"][data-fs-heshe-media-dim="on"] #w_page_container .fxeditor-render-docfold img:not(.extension_fxeditor_emoji):not([data-type="emoji"]) {
+  filter: brightness(0.84) contrast(1.04) !important;
+  transition: filter 0.18s ease !important;
+}
+
+html[data-fs-heshe="on"][data-he-mode="dark"][data-fs-heshe-media-dim="on"] #w_page_container .feed-location-fn-map:hover,
+html[data-fs-heshe="on"][data-he-mode="dark"][data-fs-heshe-media-dim="on"] #w_page_container .fxeditor-render-docfold img:hover {
+  filter: brightness(1) contrast(1) !important;
+}
+
+/* 底部操作栏 */
+html[data-fs-heshe="on"] #w_page_container .fs-feed-card-actionbar {
+  border-top: 1px solid var(--fs-he-border-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .fs-feed-card-actionbar .fl_fs-feed-card-actionbar-action-btn,
+html[data-fs-heshe="on"] #w_page_container .fs-feed-card-actionbar .fl_fs-feed-card-actionbar-action-btn i::before {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .fs-feed-card-actionbar .fl_fs-feed-card-actionbar-action-btn:hover,
+html[data-fs-heshe="on"] #w_page_container .fs-feed-card-actionbar .fl_fs-feed-card-actionbar-action-btn:hover i::before {
+  color: var(--he-ink) !important;
+}
+
+/* 右侧小组件（星标同事 / 公告 / 日程） */
+html[data-fs-heshe="on"] #w_page_container .w-g-side .w-g-section {
+  background-color: var(--fs-he-surface-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-1) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  box-shadow: var(--fs-he-shadow-card) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-asterisk-colleague .title,
+html[data-fs-heshe="on"] #w_page_container .w-announcements .title,
+html[data-fs-heshe="on"] #w_page_container .w-mini-calendar .mini-calendar__header-left {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-asterisk-colleague a,
+html[data-fs-heshe="on"] #w_page_container .w-announcements .el-link--standard {
+  color: var(--fs-he-link) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-announcements .work_announce_time {
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-announcements .work_announce_title {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-announcements dd:hover .work_announce_title {
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-mini-calendar .mini-calendar__datanav-date,
+html[data-fs-heshe="on"] #w_page_container .w-mini-calendar .mini-calendar__datanav-arrow {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-mini-calendar .mini-calendar__day-empty-text,
+html[data-fs-heshe="on"] #w_page_container .w-mini-calendar .mini-calendar__day-footer,
+html[data-fs-heshe="on"] #w_page_container .w-mini-calendar .mini-calendar__datanav-today.is-disabled {
+  color: var(--fs-he-text-3) !important;
+}
+
+html[data-fs-heshe="on"] #w_page_container .w-mini-calendar .mini-calendar__day-empty-icon::before {
+  color: var(--fs-he-text-4) !important;
+}
+
+/* ============================================================================
+ * 6. 共享 Element UI / FX 控件、通用浮层、暗色水印柔化与字体延伸
+ * ============================================================================ */
+/* Tabs */
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-tabs__item {
+  color: var(--fs-he-text-2) !important;
+}
+
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-tabs__item:hover {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-tabs__item.is-active {
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-tabs__active-bar {
+  background-color: var(--he-primary) !important;
+}
+
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-tabs__nav-wrap::after {
+  background-color: var(--fs-he-border-1) !important;
+}
+
+/* Buttons */
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-button--primary:not(.is-plain) {
+  background-color: var(--he-primary) !important;
+  border-color: var(--he-primary-border, var(--he-primary)) !important;
+  color: var(--fs-he-on-accent) !important;
+}
+
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-button--default,
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-button.is-plain {
+  background-color: var(--fs-he-surface-bg) !important;
+  border-color: var(--fs-he-border-2) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-button--default:hover,
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-button.is-plain:hover {
+  border-color: var(--he-ink) !important;
+  color: var(--he-ink) !important;
+}
+
+/* Inputs & Switches & Loading */
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-input__inner,
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-textarea__inner {
+  background-color: var(--fs-he-input-bg) !important;
+  border-color: var(--fs-he-border-2) !important;
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-input__inner:focus,
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-textarea__inner:focus {
+  border-color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-switch.is-checked .el-switch__core {
+  background-color: var(--he-primary) !important;
+  border-color: var(--he-primary) !important;
+}
+
+html[data-fs-heshe="on"] :is(.remind-base, .fx-main-remind, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) .el-loading-mask {
+  background-color: var(--fs-he-mask-bg) !important;
+}
+
+/* 挂载在 body 下的通用浮层与弹窗 */
+html[data-fs-heshe="on"] .el-dropdown-menu,
+html[data-fs-heshe="on"] .el-select-dropdown,
+html[data-fs-heshe="on"] .el-picker-panel,
+html[data-fs-heshe="on"] .el-cascader__dropdown,
+html[data-fs-heshe="on"] .el-popover.fx-popover,
+html[data-fs-heshe="on"] .crm-w-select-pop,
+html[data-fs-heshe="on"] .crm-pop-list,
+html[data-fs-heshe="on"] .el-dialog.fx-dialog:not(.is-sliderpanel),
+html[data-fs-heshe="on"] .crm-dialog {
+  background-color: var(--fs-he-elevated-bg) !important;
+  border: var(--he-border-width, 1px) solid var(--fs-he-border-2) !important;
+  border-radius: var(--fs-he-radius-card) !important;
+  color: var(--fs-he-text-1) !important;
+  box-shadow: var(--fs-he-shadow-pop) !important;
+}
+
+html[data-fs-heshe="on"] .el-dropdown-menu__item,
+html[data-fs-heshe="on"] .el-select-dropdown__item,
+html[data-fs-heshe="on"] .crm-w-select-pop li,
+html[data-fs-heshe="on"] .crm-pop-list li {
+  color: var(--fs-he-text-1) !important;
+}
+
+html[data-fs-heshe="on"] .el-dropdown-menu__item:hover,
+html[data-fs-heshe="on"] .el-select-dropdown__item:hover,
+html[data-fs-heshe="on"] .el-select-dropdown__item.hover,
+html[data-fs-heshe="on"] .crm-w-select-pop li:hover,
+html[data-fs-heshe="on"] .crm-pop-list li:hover {
+  background-color: var(--fs-he-hover-bg) !important;
+  color: var(--he-ink) !important;
+}
+
+html[data-fs-heshe="on"] .el-dropdown-menu__item.selected,
+html[data-fs-heshe="on"] .el-select-dropdown__item.selected,
+html[data-fs-heshe="on"] .crm-w-select-pop li.selected,
+html[data-fs-heshe="on"] .crm-pop-list li.selected {
+  background-color: var(--fs-he-active-bg) !important;
+  color: var(--he-ink) !important;
+  font-weight: 600 !important;
+}
+
+/* 暗色模式水印柔化 */
+html[data-fs-heshe="on"][data-he-mode="dark"] .water-mark-bg {
+  filter: invert(1);
+  opacity: 0.32;
+}
+
+/* 正文字体延伸（严格避开图标字体）与等宽数字 */
+html[data-fs-heshe="on"][data-fs-heshe-body-font="on"] :is(.remind-base, .appframework-area, .detail-dialog-v3, .faci-detail, #w_page_container) button:not([class*="icon"]):not(.iconfont):not([class*="ico-"]) {
+  font-family: var(--fs-he-font-body, var(--he-font-body)) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-fs-heshe="on"] .crm-table .dt-page,
+html[data-fs-heshe="on"] .work_announce_time,
+html[data-fs-heshe="on"] .mini-calendar__datanav-date {
+  font-variant-numeric: tabular-nums;
+}

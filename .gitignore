@@ -1,0 +1,14 @@
+node_modules/
+.agents/
+.claude/
+.opencode/
+AGENTS.md
+skills-lock.json
+fxiaoke-web-im-listener/
+src/fs-qx-tiptap/
+fs-qx-tiptap.user.js
+fs-qixin-assistant.user.js
+fs-ipaas-plus.user.js
+fs-im-probe.user.js
+.DS_Store
+Thumbs.db
