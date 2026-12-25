@@ -8,7 +8,7 @@
 
 | 脚本 | 当前版本 | 作用范围 | 脚本站 | 直接安装（GitHub Raw） |
 | --- | --- | --- | --- | --- |
-| [朱批 · 网页批注](docs/zhupi.md) | `1.1.3` | 任意网页（`*://*/*`） | 待补充 | [zhupi.user.js](https://raw.githubusercontent.com/scutken/scriptcat/main/zhupi.user.js) |
+| [朱批 · 网页批注](docs/zhupi.md) | `1.1.3` | 任意网页（`*://*/*`） | [ScriptCat #9859](https://scriptcat.org/zh-CN/script-show-page/9859) | [zhupi.user.js](https://raw.githubusercontent.com/scutken/scriptcat/main/zhupi.user.js) |
 | [纷享合社主题](docs/fs-heshe-theme.md) | `1.1.5` | `/XV/UI/Home*` | [ScriptCat #9858](https://scriptcat.org/zh-CN/script-show-page/9858) | [fs-heshe-theme.user.js](https://raw.githubusercontent.com/scutken/scriptcat/main/fs-heshe-theme.user.js) |
 | [纷享开发者助手](docs/fs-dev.md) | `1.2.2` | `/XV/UI/Home*` | [ScriptCat #7138](https://scriptcat.org/zh-CN/script-show-page/7138) | [fs-dev.user.js](https://raw.githubusercontent.com/scutken/scriptcat/main/fs-dev.user.js) |
 | [纷享iPaaS助手](docs/fs-ipaas.md) | `1.0.3` | `/XV/UI/manage*` | [ScriptCat #7137](https://scriptcat.org/zh-CN/script-show-page/7137) | [fs-ipaas.user.js](https://raw.githubusercontent.com/scutken/scriptcat/main/fs-ipaas.user.js) |
