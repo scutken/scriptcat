@@ -11,13 +11,13 @@ const OUT_FILE = path.join(ROOT_DIR, 'fs-ipaas.user.js');
 const HEADER = `// ==UserScript==
 // @name         纷享iPaaS助手
 // @namespace    https://docs.scriptcat.org/
-// @version      1.0.2
-// @description  纷享 iPaaS 工作台套件：集成流 apiName 显示与复制、新标签页编辑、快捷刷新、批量删除、流程调试变量查看器，每项可独立开关
+// @version      1.0.3
+// @description  纷享 iPaaS 工作台套件（非官方）：集成流 apiName 显示与复制、新标签页编辑、快捷刷新、批量删除、流程调试变量查看器，每项可独立开关
 // @author       Kayu Tse
 // @license      MIT
 // @homepageURL  https://github.com/scutken/scriptcat
 // @supportURL   https://github.com/scutken/scriptcat/issues
-// @tag          纷享销客
+// @tag          纷享
 // @tag          iPaaS
 // @tag          工作流管理
 // @tag          批量操作

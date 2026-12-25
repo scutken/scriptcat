@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "朱批 · 网页批注",
+  "version": "1.1.3",
+  "description": "纯本地网页视觉批注扩展：点击开启，按住 Alt 点选元素或框选区域，分类记录并导出结构化中文 Markdown 给 AI 编程助手。",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "开启 / 关闭朱批（Alt+Shift+A）",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-zhupi": {
+      "suggested_key": {
+        "default": "Alt+Shift+A",
+        "mac": "Alt+Shift+A"
+      },
+      "description": "在当前页面开启或关闭朱批模式"
+    }
+  }
+}

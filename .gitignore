@@ -1,4 +1,6 @@
 node_modules/
+zhupi/node_modules/
+zhupi/dist/
 .agents/
 .claude/
 .opencode/

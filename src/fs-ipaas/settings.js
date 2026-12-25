@@ -1,5 +1,5 @@
 export const STORAGE_KEY = 'fs_ipaas_settings_v1';
-export const SCRIPT_VERSION = '1.0.2';
+export const SCRIPT_VERSION = '1.0.3';
 
 export const DEFAULT_SETTINGS = Object.freeze({
   showApiName: true,

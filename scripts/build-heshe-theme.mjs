@@ -46,13 +46,13 @@ const HE_MODULES = [
 const USERSCRIPT_HEADER = `// ==UserScript==
 // @name         纷享合社主题
 // @namespace    https://github.com/scutken/he-theme
-// @version      1.1.4
-// @description  基于 @heshe/theme 合社色谱（明暗 × 宣笺/瓷釉/墨印 × 传统八色/24节气/岁时节令）的纷享企信、待办、CRM 与工作台主题适配
+// @version      1.1.5
+// @description  基于 @heshe/theme 合社色谱（明暗 × 宣笺/瓷釉/墨印 × 传统八色/24节气/岁时节令）的纷享企信、待办、CRM 与工作台主题适配（非官方）
 // @author       Kayu Tse
 // @license      MIT
 // @homepageURL  https://github.com/scutken/scriptcat
 // @supportURL   https://github.com/scutken/scriptcat/issues
-// @tag          纷享销客
+// @tag          纷享
 // @tag          合社主题
 // @tag          主题美化
 // @tag          深色模式

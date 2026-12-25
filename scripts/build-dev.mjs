@@ -14,13 +14,13 @@ const OUT_FILE = path.join(ROOT, 'fs-dev.user.js');
 const HEADER = `// ==UserScript==
 // @name         纷享开发者助手
 // @namespace    https://docs.scriptcat.org/
-// @version      1.2.1
-// @description  纷享工作台与企信效率套件：企信富文本发送、群聊自动 @Bot、会话收藏胶囊、CRM 列表数据 ID 复制，每项可独立开关
+// @version      1.2.2
+// @description  纷享工作台与企信效率套件（非官方）：企信富文本发送、群聊自动 @Bot、会话收藏胶囊、CRM 列表数据 ID 复制，每项可独立开关
 // @author       Kayu Tse
 // @license      MIT
 // @homepageURL  https://github.com/scutken/scriptcat
 // @supportURL   https://github.com/scutken/scriptcat/issues
-// @tag          纷享销客
+// @tag          纷享
 // @tag          企信
 // @tag          开发者工具
 // @tag          效率工具
